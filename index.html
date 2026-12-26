@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Mango.T – Lernen. Verstehen. Weiterkommen. Eine kostenlose Lernidee für Schülerinnen und Schüler.">
+  <meta name="description" content="Mango.T – Informationen über das kostenlose Lernprojekt, seine Idee und Kontaktmöglichkeiten. Lernen. Verstehen. Weiterkommen.">
   <title>Mango.T – Lernen. Verstehen. Weiterkommen.</title>
   <style>
     :root {
@@ -70,6 +70,7 @@
     .feature-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 15px; background: #EAF3EC; font-size: 1.45rem; }
     .feature h3, .game-card h3 { margin: 16px 0 7px; color: var(--forest); font-size: 1.18rem; }
     .feature p, .game-card p { margin: 0; color: var(--muted); font-size: .96rem; }
+    .contact-name { display: inline-block; margin-top: 4px; padding: 5px 9px; border-radius: 8px; background: #EAF3EC; color: var(--forest); font-weight: 800; overflow-wrap: anywhere; }
     .about { background: var(--forest); color: white; }
     .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 48px; align-items: center; }
     .about h2 { color: white; }
@@ -131,10 +132,9 @@
       <nav class="nav-links" aria-label="Hauptnavigation">
         <a href="#idee">Die Idee</a>
         <a href="#ueber-uns">Über uns</a>
-        <a href="#spiele">Mini-Games</a>
         <a href="#support">Support</a>
       </nav>
-      <a class="nav-cta" href="#spiele">Jetzt ausprobieren</a>
+      <a class="nav-cta" href="#support">Kontakt</a>
     </div>
   </header>
 
@@ -144,10 +144,10 @@
         <div>
           <div class="eyebrow">🥭 Eine Lernidee für alle</div>
           <h1>Lernen. Verstehen. <span>Weiterkommen.</span></h1>
-          <p>Mango.T möchte Lernen verständlicher und ein Stück motivierender machen. Entdecke die Idee hinter dem Projekt und probiere direkt ein paar kleine Quiz-Games aus.</p>
+          <p>Mango.T ist ein Lernprojekt mit einer klaren Mission: Lernen verständlicher machen und allen Schülerinnen und Schülern zugänglich halten. Hier erfährst du mehr über die Idee, das Projekt und wie du Kontakt aufnehmen kannst.</p>
           <div class="hero-actions">
             <a class="button dark" href="#idee">Mango.T kennenlernen</a>
-            <a class="button" href="#spiele">Mini-Games spielen ↓</a>
+            <a class="button" href="#support">Kontakt aufnehmen ↓</a>
           </div>
         </div>
         <div class="hero-art" aria-label="Mango.T Logo-Motiv">
@@ -174,7 +174,7 @@
           <article class="feature">
             <div class="feature-icon">🧩</div>
             <h3>Aktiv üben</h3>
-            <p>Kleine Aufgaben und Quizfragen helfen dabei, Wissen anzuwenden und zu festigen.</p>
+            <p>Die separate Mango.T-App soll Erklärungen und Übungen anbieten, mit denen Wissen Schritt für Schritt gefestigt werden kann.</p>
           </article>
           <article class="feature">
             <div class="feature-icon">🌱</div>
@@ -195,68 +195,40 @@
         <div class="about-note">
           <p><strong>Warum Mango.T?</strong></p>
           <p>Weil gute Lernmöglichkeiten nicht nur für wenige da sein sollten. Jeder verdient die Chance, in der Schule Fortschritte zu machen und an sich zu glauben.</p>
-          <p>Die Website stellt das Projekt vor und bietet kleine Quiz-Games zum Ausprobieren. Die umfangreichere Lernplattform ist als separate Desktop-App gedacht.</p>
+          <p>Diese Website ist die Informationsseite von Mango.T. Die eigentliche Lernplattform ist eine separate Desktop-App.</p>
         </div>
       </div>
     </section>
 
-    <section class="games" id="spiele">
+    <section id="plattform">
       <div class="wrap">
         <div class="section-head">
-          <div class="kicker">Ausprobieren</div>
-          <h2>Kleine Quiz-Games</h2>
-          <p>Teste dein Wissen direkt hier auf der Website. Wähle eine Antwort aus und schau, ob du richtig liegst!</p>
+          <div class="kicker">Die Lernplattform</div>
+          <h2>Die Mango.T-App</h2>
+          <p>Die Website hier dient ausschließlich dazu, Mango.T vorzustellen und über das Projekt zu informieren. Die umfangreicheren Lernfunktionen gehören in die separate Desktop-App.</p>
         </div>
-        <div class="games-grid">
-          <article class="game-card" data-game="math">
-            <div class="game-top"><h3>➗ Mathe-Blitz</h3><span class="tag">Mathematik</span></div>
-            <p class="question">Was ist ¾ von 20?</p>
-            <div class="answers">
-              <button class="answer" data-correct="false">10</button>
-              <button class="answer" data-correct="true">15</button>
-              <button class="answer" data-correct="false">18</button>
-            </div>
-            <div class="feedback" aria-live="polite"></div>
-            <button class="game-next" hidden>Erneut versuchen</button>
+        <div class="features">
+          <article class="feature">
+            <div class="feature-icon">📚</div>
+            <h3>Fächer & Themen</h3>
+            <p>Die App soll verschiedene Schulfächer und passende Themen übersichtlich bündeln.</p>
           </article>
-          <article class="game-card" data-game="geo">
-            <div class="game-top"><h3>🌍 Erdkunde-Quiz</h3><span class="tag">Erdkunde</span></div>
-            <p class="question">Welches Land hat Helsinki als Hauptstadt?</p>
-            <div class="answers">
-              <button class="answer" data-correct="false">Schweden</button>
-              <button class="answer" data-correct="true">Finnland</button>
-              <button class="answer" data-correct="false">Norwegen</button>
-            </div>
-            <div class="feedback" aria-live="polite"></div>
-            <button class="game-next" hidden>Erneut versuchen</button>
+          <article class="feature">
+            <div class="feature-icon">✏️</div>
+            <h3>Erklärungen & Übungen</h3>
+            <p>Lerninhalte sollen verständlich erklärt und mit Aufgaben geübt werden können.</p>
           </article>
-          <article class="game-card" data-game="history">
-            <div class="game-top"><h3>🏛️ Geschichte-Check</h3><span class="tag">Geschichte</span></div>
-            <p class="question">In welchem Jahr endete der Zweite Weltkrieg in Europa?</p>
-            <div class="answers">
-              <button class="answer" data-correct="false">1918</button>
-              <button class="answer" data-correct="true">1945</button>
-              <button class="answer" data-correct="false">1961</button>
-            </div>
-            <div class="feedback" aria-live="polite"></div>
-            <button class="game-next" hidden>Erneut versuchen</button>
-          </article>
-          <article class="game-card" data-game="english">
-            <div class="game-top"><h3>🇬🇧 Englisch-Quickie</h3><span class="tag">Englisch</span></div>
-            <p class="question">Was bedeutet „although“ auf Deutsch?</p>
-            <div class="answers">
-              <button class="answer" data-correct="false">Deshalb</button>
-              <button class="answer" data-correct="false">Während</button>
-              <button class="answer" data-correct="true">Obwohl</button>
-            </div>
-            <div class="feedback" aria-live="polite"></div>
-            <button class="game-next" hidden>Erneut versuchen</button>
+          <article class="feature">
+            <div class="feature-icon">🌱</div>
+            <h3>Schritt für Schritt</h3>
+            <p>Mango.T soll dabei helfen, ohne unnötigen Druck in eigenem Tempo weiterzukommen.</p>
           </article>
         </div>
       </div>
     </section>
 
     <section class="free-band">
+
       <div class="wrap">
         <div class="free-box">
           <h2>Lernen sollte für alle möglich sein.</h2>
@@ -271,31 +243,29 @@
       <div class="wrap">
         <div class="section-head">
           <div class="kicker">Wir helfen weiter</div>
-          <h2>Support & Community</h2>
-          <p>Du hast eine Frage, ein Problem oder eine Idee für Mango.T? Wir möchten von dir hören!</p>
+          <h2>Support & Kontakt</h2>
+          <p>Du hast eine Frage zu Mango.T, möchtest einen Fehler melden oder hast eine Idee? Du kannst den Entwickler über Discord anschreiben.</p>
         </div>
         <div class="features">
           <article class="feature">
             <div class="feature-icon">💬</div>
-            <h3>Kontakt & Support</h3>
-            <p>Bei Fragen oder Problemen kannst du den Entwickler später über Discord kontaktieren.</p>
-            <span class="tag" style="display:inline-block;margin-top:16px;">Discord kommt bald</span>
+            <h3>Discord-DMs</h3>
+            <p><strong>Erster Benutzername:</strong><br><span class="contact-name">Gatze_09 1234</span></p>
+            <p style="margin-top:10px;"><strong>Falls das nicht klappt:</strong><br><span class="contact-name">gatze_fr</span></p>
           </article>
           <article class="feature">
-            <div class="feature-icon">💡</div>
-            <h3>Ideen & Vorschläge</h3>
-            <p>Du hast eine Idee für ein neues Fach, ein Quiz oder eine Verbesserung? Teile sie nach dem Discord-Start mit uns.</p>
-            <span class="tag" style="display:inline-block;margin-top:16px;">Discord kommt bald</span>
+            <div class="feature-icon">⏰</div>
+            <h3>Erreichbarkeit</h3>
+            <p>Nachrichten werden ausschließlich am Wochenende und in den Schulferien beantwortet. Bitte habe Verständnis, wenn eine Antwort etwas dauert.</p>
           </article>
           <article class="feature">
-            <div class="feature-icon">⏳</div>
-            <h3>Wie schnell gibt es eine Antwort?</h3>
-            <p>Eine Antwort kann mehrere Stunden oder auch einige Tage dauern. Danke für deine Geduld und dein Verständnis!</p>
+            <div class="feature-icon">🌍</div>
+            <h3>Mango.T-Discord-Server</h3>
+            <p>Ein eigener Discord-Server für die Mango.T-Community ist geplant. Dort sollen später Austausch, Fragen und Vorschläge möglich sein.</p>
+            <span class="tag" style="display:inline-block;margin-top:16px;">Demnächst verfügbar</span>
           </article>
         </div>
-        <p style="margin:22px 0 0;color:var(--muted);font-size:.92rem;">
-          Unsere Discord-Community befindet sich noch in Entwicklung. Sobald sie bereit ist, wird hier der Einladungslink ergänzt.
-        </p>
+        <p style="margin:22px 0 0;color:var(--muted);font-size:.92rem;">Bitte teile in Discord keine privaten Informationen wie deine Adresse, deine Schule oder andere persönliche Daten.</p>
       </div>
     </section>
 
@@ -306,36 +276,5 @@
     </div>
   </footer>
 
-  <script>
-    document.querySelectorAll('.game-card').forEach((card) => {
-      const buttons = [...card.querySelectorAll('.answer')];
-      const feedback = card.querySelector('.feedback');
-      const retry = card.querySelector('.game-next');
-
-      buttons.forEach((button) => {
-        button.addEventListener('click', () => {
-          if (buttons.some((item) => item.disabled)) return;
-          const correct = button.dataset.correct === 'true';
-          buttons.forEach((item) => {
-            item.disabled = true;
-            if (item.dataset.correct === 'true') item.style.borderColor = '#55A879';
-          });
-          feedback.textContent = correct ? 'Richtig! Sehr gut! 🎉' : 'Noch nicht ganz. Die grün markierte Antwort ist richtig.';
-          feedback.className = 'feedback ' + (correct ? 'good' : 'bad');
-          retry.hidden = false;
-        });
-      });
-
-      retry.addEventListener('click', () => {
-        buttons.forEach((item) => {
-          item.disabled = false;
-          item.style.borderColor = '';
-        });
-        feedback.textContent = '';
-        feedback.className = 'feedback';
-        retry.hidden = true;
-      });
-    });
-  </script>
 </body>
 </html>
