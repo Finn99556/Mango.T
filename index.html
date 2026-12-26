@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mango.T – Lernen. Verstehen. Weiterkommen. Eine kostenlose Lernidee für Schülerinnen und Schüler.">
+  <title>Mango.T – Lernen. Verstehen. Weiterkommen.</title>
+  <style>
+    :root {
+      --forest: #17362B;
+      --forest-2: #214638;
+      --mango: #F5B82E;
+      --cream: #F6F7F2;
+      --green: #55A879;
+      --ink: #1D2B25;
+      --muted: #65736B;
+      --white: #FFFFFF;
+      --line: #E3E9E2;
+      --shadow: 0 18px 50px rgba(23,54,43,.10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(246,247,242,.92); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(227,233,226,.9);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 1.35rem; font-weight: 850; letter-spacing: -.05em; color: var(--forest); }
+    .brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: var(--mango); color: var(--forest); font-weight: 900; }
+    .nav-links { display: flex; align-items: center; gap: 25px; color: #43544A; font-size: .94rem; font-weight: 650; }
+    .nav-links a:hover { color: var(--green); }
+    .nav-cta, .button {
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 0; border-radius: 999px; padding: 12px 19px;
+      background: var(--mango); color: var(--forest); font-weight: 800; cursor: pointer;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .nav-cta:hover, .button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(245,184,46,.25); }
+    .hero { padding: 82px 0 76px; background: radial-gradient(circle at 85% 20%, rgba(85,168,121,.17), transparent 28%), var(--cream); }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 50px; }
+    .eyebrow { display: inline-flex; gap: 8px; align-items: center; padding: 7px 12px; border: 1px solid #DCE7DD; border-radius: 999px; color: var(--forest-2); background: #fff; font-size: .84rem; font-weight: 750; }
+    h1 { margin: 20px 0 18px; max-width: 720px; color: var(--forest); font-size: clamp(2.7rem, 6vw, 5rem); line-height: .99; letter-spacing: -.065em; }
+    h1 span { color: #4B9A70; }
+    .hero p { max-width: 620px; color: var(--muted); font-size: 1.13rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .button.dark { background: var(--forest); color: white; }
+    .hero-art { min-height: 340px; position: relative; display: grid; place-items: center; }
+    .orb { width: min(300px, 75vw); aspect-ratio: 1; border-radius: 38% 62% 55% 45% / 43% 42% 58% 57%; background: var(--mango); display: grid; place-items: center; transform: rotate(-8deg); box-shadow: 0 28px 60px rgba(245,184,46,.22); }
+    .orb-inner { width: 76%; aspect-ratio: 1; border-radius: 50%; background: var(--forest); display: grid; place-items: center; color: var(--mango); font-size: 5.2rem; font-weight: 950; letter-spacing: -.1em; transform: rotate(8deg); }
+    .float-card { position: absolute; background: white; border: 1px solid var(--line); border-radius: 16px; padding: 12px 16px; box-shadow: var(--shadow); font-weight: 750; }
+    .float-one { top: 28px; right: 0; transform: rotate(5deg); }
+    .float-two { bottom: 28px; left: 0; transform: rotate(-5deg); }
+    section { padding: 76px 0; }
+    .section-head { max-width: 680px; margin-bottom: 32px; }
+    .kicker { color: #4B9A70; text-transform: uppercase; letter-spacing: .13em; font-size: .76rem; font-weight: 850; }
+    h2 { margin: 8px 0 12px; color: var(--forest); font-size: clamp(2rem, 4vw, 3rem); line-height: 1.08; letter-spacing: -.05em; }
+    .section-head p { color: var(--muted); margin: 0; }
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .feature, .game-card { background: white; border: 1px solid var(--line); border-radius: 22px; padding: 25px; box-shadow: 0 8px 28px rgba(23,54,43,.04); }
+    .feature-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 15px; background: #EAF3EC; font-size: 1.45rem; }
+    .feature h3, .game-card h3 { margin: 16px 0 7px; color: var(--forest); font-size: 1.18rem; }
+    .feature p, .game-card p { margin: 0; color: var(--muted); font-size: .96rem; }
+    .about { background: var(--forest); color: white; }
+    .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 48px; align-items: center; }
+    .about h2 { color: white; }
+    .about p { color: #D4E1D8; }
+    .about-note { border: 1px solid rgba(255,255,255,.17); background: rgba(255,255,255,.06); border-radius: 22px; padding: 26px; }
+    .about-note strong { color: var(--mango); }
+    .games { background: #EEF2EB; }
+    .games-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .game-card { box-shadow: none; }
+    .game-top { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+    .tag { background: #FDF3D7; color: #79550B; border-radius: 999px; padding: 5px 10px; font-size: .75rem; font-weight: 800; }
+    .question { margin: 18px 0 12px; color: var(--forest); font-weight: 800; }
+    .answers { display: grid; gap: 9px; }
+    .answer {
+      width: 100%; text-align: left; padding: 11px 14px; border-radius: 12px;
+      border: 1px solid var(--line); background: #FAFBF8; color: var(--ink); cursor: pointer; font: inherit; font-weight: 650;
+    }
+    .answer:hover { border-color: var(--green); background: #F1F8F2; }
+    .answer:disabled { cursor: default; opacity: .8; }
+    .feedback { min-height: 28px; margin-top: 12px; font-weight: 750; font-size: .92rem; }
+    .feedback.good { color: #24784A; }
+    .feedback.bad { color: #A34C35; }
+    .game-next { margin-top: 10px; padding: 9px 14px; border: 0; border-radius: 999px; background: var(--forest); color: white; font-weight: 750; cursor: pointer; }
+    .free-band { text-align: center; }
+    .free-box { padding: 38px; border-radius: 26px; background: var(--mango); color: var(--forest); }
+    .free-box h2 { color: var(--forest); margin-top: 0; }
+    .free-box p { max-width: 650px; margin: 0 auto; }
+    footer { background: #10271F; color: #D4E1D8; padding: 28px 0; }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; font-size: .9rem; }
+    .footer-brand { color: white; font-weight: 850; }
+    @media (max-width: 760px) {
+      .nav { padding: 13px 0; align-items: flex-start; }
+      .nav-links { gap: 12px; flex-wrap: wrap; justify-content: flex-end; font-size: .82rem; }
+      .nav-cta { display: none; }
+      .hero { padding: 58px 0 45px; }
+      .hero-grid, .about-grid { grid-template-columns: 1fr; gap: 25px; }
+      .hero-art { min-height: 280px; }
+      .orb { width: 230px; }
+      .orb-inner { font-size: 4rem; }
+      section { padding: 58px 0; }
+      .features, .games-grid { grid-template-columns: 1fr; }
+      .float-one { right: 4px; }
+      .float-two { left: 4px; }
+    }
+    @media (max-width: 440px) {
+      .wrap { width: min(100% - 28px, 1120px); }
+      .brand { font-size: 1.15rem; }
+      .brand-mark { width: 34px; height: 34px; }
+      .nav-links { max-width: 205px; }
+      .hero-actions .button { width: 100%; }
+      .free-box { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#start" aria-label="Mango.T Startseite"><span class="brand-mark">M</span> Mango.T</a>
+      <nav class="nav-links" aria-label="Hauptnavigation">
+        <a href="#idee">Die Idee</a>
+        <a href="#ueber-uns">Über uns</a>
+        <a href="#spiele">Mini-Games</a>
+        <a href="#support">Support</a>
+      </nav>
+      <a class="nav-cta" href="#spiele">Jetzt ausprobieren</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="start">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">🥭 Eine Lernidee für alle</div>
+          <h1>Lernen. Verstehen. <span>Weiterkommen.</span></h1>
+          <p>Mango.T möchte Lernen verständlicher und ein Stück motivierender machen. Entdecke die Idee hinter dem Projekt und probiere direkt ein paar kleine Quiz-Games aus.</p>
+          <div class="hero-actions">
+            <a class="button dark" href="#idee">Mango.T kennenlernen</a>
+            <a class="button" href="#spiele">Mini-Games spielen ↓</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Mango.T Logo-Motiv">
+          <div class="orb"><div class="orb-inner">M.T</div></div>
+          <div class="float-card float-one">📚 Wissen entdecken</div>
+          <div class="float-card float-two">✨ Schritt für Schritt</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="idee">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Die Idee</div>
+          <h2>Schule verstehen – nicht nur auswendig lernen.</h2>
+          <p>Mango.T steht für einen einfachen Gedanken: Jeder sollte die Möglichkeit haben, Lerninhalte in Ruhe zu verstehen und das eigene Wissen zu üben.</p>
+        </div>
+        <div class="features">
+          <article class="feature">
+            <div class="feature-icon">💡</div>
+            <h3>Verständlich erklärt</h3>
+            <p>Komplizierte Themen sollen in klare, nachvollziehbare Schritte aufgeteilt werden.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">🧩</div>
+            <h3>Aktiv üben</h3>
+            <p>Kleine Aufgaben und Quizfragen helfen dabei, Wissen anzuwenden und zu festigen.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">🌱</div>
+            <h3>In eigenem Tempo</h3>
+            <p>Jeder lernt anders. Mango.T soll zum Ausprobieren ermutigen – ohne unnötigen Druck.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="ueber-uns">
+      <div class="wrap about-grid">
+        <div>
+          <div class="kicker">Über das Projekt</div>
+          <h2>Eine Idee, die anderen helfen soll.</h2>
+          <p>Mango.T ist ein unabhängiges Lernprojekt, das von einem 14-jährigen Schüler mit Unterstützung von KI entwickelt wird.</p>
+        </div>
+        <div class="about-note">
+          <p><strong>Warum Mango.T?</strong></p>
+          <p>Weil gute Lernmöglichkeiten nicht nur für wenige da sein sollten. Jeder verdient die Chance, in der Schule Fortschritte zu machen und an sich zu glauben.</p>
+          <p>Die Website stellt das Projekt vor und bietet kleine Quiz-Games zum Ausprobieren. Die umfangreichere Lernplattform ist als separate Desktop-App gedacht.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="games" id="spiele">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Ausprobieren</div>
+          <h2>Kleine Quiz-Games</h2>
+          <p>Teste dein Wissen direkt hier auf der Website. Wähle eine Antwort aus und schau, ob du richtig liegst!</p>
+        </div>
+        <div class="games-grid">
+          <article class="game-card" data-game="math">
+            <div class="game-top"><h3>➗ Mathe-Blitz</h3><span class="tag">Mathematik</span></div>
+            <p class="question">Was ist ¾ von 20?</p>
+            <div class="answers">
+              <button class="answer" data-correct="false">10</button>
+              <button class="answer" data-correct="true">15</button>
+              <button class="answer" data-correct="false">18</button>
+            </div>
+            <div class="feedback" aria-live="polite"></div>
+            <button class="game-next" hidden>Erneut versuchen</button>
+          </article>
+          <article class="game-card" data-game="geo">
+            <div class="game-top"><h3>🌍 Erdkunde-Quiz</h3><span class="tag">Erdkunde</span></div>
+            <p class="question">Welches Land hat Helsinki als Hauptstadt?</p>
+            <div class="answers">
+              <button class="answer" data-correct="false">Schweden</button>
+              <button class="answer" data-correct="true">Finnland</button>
+              <button class="answer" data-correct="false">Norwegen</button>
+            </div>
+            <div class="feedback" aria-live="polite"></div>
+            <button class="game-next" hidden>Erneut versuchen</button>
+          </article>
+          <article class="game-card" data-game="history">
+            <div class="game-top"><h3>🏛️ Geschichte-Check</h3><span class="tag">Geschichte</span></div>
+            <p class="question">In welchem Jahr endete der Zweite Weltkrieg in Europa?</p>
+            <div class="answers">
+              <button class="answer" data-correct="false">1918</button>
+              <button class="answer" data-correct="true">1945</button>
+              <button class="answer" data-correct="false">1961</button>
+            </div>
+            <div class="feedback" aria-live="polite"></div>
+            <button class="game-next" hidden>Erneut versuchen</button>
+          </article>
+          <article class="game-card" data-game="english">
+            <div class="game-top"><h3>🇬🇧 Englisch-Quickie</h3><span class="tag">Englisch</span></div>
+            <p class="question">Was bedeutet „although“ auf Deutsch?</p>
+            <div class="answers">
+              <button class="answer" data-correct="false">Deshalb</button>
+              <button class="answer" data-correct="false">Während</button>
+              <button class="answer" data-correct="true">Obwohl</button>
+            </div>
+            <div class="feedback" aria-live="polite"></div>
+            <button class="game-next" hidden>Erneut versuchen</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="free-band">
+      <div class="wrap">
+        <div class="free-box">
+          <h2>Lernen sollte für alle möglich sein.</h2>
+          <p>Mango.T soll kostenlos bleiben. Die Website ist ein kleiner Einblick in die Idee – die separate Desktop-App ist für das umfangreichere Lernen vorgesehen.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+    <section id="support">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Wir helfen weiter</div>
+          <h2>Support & Community</h2>
+          <p>Du hast eine Frage, ein Problem oder eine Idee für Mango.T? Wir möchten von dir hören!</p>
+        </div>
+        <div class="features">
+          <article class="feature">
+            <div class="feature-icon">💬</div>
+            <h3>Kontakt & Support</h3>
+            <p>Bei Fragen oder Problemen kannst du den Entwickler später über Discord kontaktieren.</p>
+            <span class="tag" style="display:inline-block;margin-top:16px;">Discord kommt bald</span>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">💡</div>
+            <h3>Ideen & Vorschläge</h3>
+            <p>Du hast eine Idee für ein neues Fach, ein Quiz oder eine Verbesserung? Teile sie nach dem Discord-Start mit uns.</p>
+            <span class="tag" style="display:inline-block;margin-top:16px;">Discord kommt bald</span>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">⏳</div>
+            <h3>Wie schnell gibt es eine Antwort?</h3>
+            <p>Eine Antwort kann mehrere Stunden oder auch einige Tage dauern. Danke für deine Geduld und dein Verständnis!</p>
+          </article>
+        </div>
+        <p style="margin:22px 0 0;color:var(--muted);font-size:.92rem;">
+          Unsere Discord-Community befindet sich noch in Entwicklung. Sobald sie bereit ist, wird hier der Einladungslink ergänzt.
+        </p>
+      </div>
+    </section>
+
+  <footer>
+    <div class="wrap footer-row">
+      <div><span class="footer-brand">Mango.T</span> · Lernen. Verstehen. Weiterkommen.</div>
+      <div>Ein unabhängiges Lernprojekt · Kostenlos für alle</div>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.game-card').forEach((card) => {
+      const buttons = [...card.querySelectorAll('.answer')];
+      const feedback = card.querySelector('.feedback');
+      const retry = card.querySelector('.game-next');
+
+      buttons.forEach((button) => {
+        button.addEventListener('click', () => {
+          if (buttons.some((item) => item.disabled)) return;
+          const correct = button.dataset.correct === 'true';
+          buttons.forEach((item) => {
+            item.disabled = true;
+            if (item.dataset.correct === 'true') item.style.borderColor = '#55A879';
+          });
+          feedback.textContent = correct ? 'Richtig! Sehr gut! 🎉' : 'Noch nicht ganz. Die grün markierte Antwort ist richtig.';
+          feedback.className = 'feedback ' + (correct ? 'good' : 'bad');
+          retry.hidden = false;
+        });
+      });
+
+      retry.addEventListener('click', () => {
+        buttons.forEach((item) => {
+          item.disabled = false;
+          item.style.borderColor = '';
+        });
+        feedback.textContent = '';
+        feedback.className = 'feedback';
+        retry.hidden = true;
+      });
+    });
+  </script>
+</body>
+</html>
