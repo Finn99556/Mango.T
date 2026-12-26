@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17362b">
+<title>Mango.T – Lernen. Verstehen. Weiterkommen.</title>
+<style>
+:root{
+  --forest:#17362b;--forest2:#234a39;--mango:#f5b82e;--fresh:#55a879;
+  --paper:#f6f7f2;--white:#fff;--ink:#1d2b24;--muted:#718078;
+  --line:#e6ebe5;--shadow:0 12px 35px rgba(23,54,43,.08);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,select{font:inherit}
+button{cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-columns:248px 1fr}
+.sidebar{background:var(--forest);color:#fff;padding:26px 18px;display:flex;flex-direction:column;gap:30px}
+.brand{display:flex;align-items:center;gap:11px;padding:0 8px}
+.logo{width:42px;height:42px;border-radius:14px;background:var(--mango);display:grid;place-items:center;color:var(--forest);font-size:23px;font-weight:900}
+.brand-name{font-size:22px;font-weight:850;letter-spacing:-.7px}
+.brand-sub{font-size:11px;color:#b9d1c2;margin-top:-3px}
+.nav-label{color:#9cb7a6;font-size:10px;font-weight:800;letter-spacing:1.4px;padding:0 12px;margin-bottom:8px}
+.nav{display:grid;gap:6px}
+.nav button{border:0;background:transparent;color:#d9e7dd;text-align:left;padding:12px;border-radius:12px;display:flex;align-items:center;gap:12px}
+.nav button:hover,.nav button.active{background:#2b5741;color:#fff}
+.nav .ico{width:20px;text-align:center;font-size:17px}
+.side-note{margin-top:auto;background:#244a38;border:1px solid #39634c;border-radius:16px;padding:15px;color:#d8e8dc;font-size:12px}
+.side-note strong{display:block;color:#fff;font-size:13px;margin-bottom:4px}
+.main{min-width:0;padding:28px clamp(18px,4vw,54px) 48px;max-width:1500px;width:100%;margin:auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:30px}
+.crumb{color:var(--muted);font-size:13px}.crumb strong{color:var(--ink)}
+.profile{display:flex;align-items:center;gap:10px}
+.avatar{width:38px;height:38px;border-radius:50%;background:#e8efd9;color:var(--forest);display:grid;place-items:center;font-weight:800}
+.profile small{display:block;color:var(--muted);font-size:11px}
+.hero{background:var(--forest);color:#fff;border-radius:24px;padding:clamp(23px,4vw,38px);display:flex;justify-content:space-between;align-items:center;gap:22px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero:after{content:"";position:absolute;width:250px;height:250px;border-radius:50%;background:rgba(245,184,46,.13);right:6%;top:-125px}
+.hero-copy{position:relative;z-index:1;max-width:570px}
+.eyebrow{color:#f7ca61;text-transform:uppercase;letter-spacing:1.5px;font-weight:800;font-size:11px}
+h1{font-size:clamp(27px,4vw,39px);line-height:1.12;letter-spacing:-1.3px;margin:10px 0}
+.hero p{color:#d2e1d7;margin:0 0 20px;max-width:490px}
+.hero-art{font-size:86px;position:relative;z-index:1;filter:drop-shadow(0 10px 12px rgba(0,0,0,.15));transform:rotate(-9deg);margin-right:4%}
+.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:750}
+.btn-primary{background:var(--mango);color:var(--forest)}
+.btn-primary:hover{background:#ffd05c}
+.btn-light{background:#fff;color:var(--forest);border:1px solid var(--line)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:30px 0 14px}
+h2{font-size:19px;letter-spacing:-.4px;margin:0}
+.section-head p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.link{border:0;background:none;color:#397b57;font-weight:750}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.stat,.card,.panel{background:var(--white);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:0 4px 15px rgba(23,54,43,.025)}
+.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.stat-icon{width:32px;height:32px;border-radius:10px;background:#f1f5ed;display:grid;place-items:center}
+.stat strong{font-size:25px;display:block;margin-top:10px;letter-spacing:-.7px}
+.stat small{color:var(--muted);font-size:11px}
+.subjects{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.subject{border:1px solid var(--line);background:#fff;border-radius:17px;padding:17px;text-align:left;transition:.18s;min-height:142px}
+.subject:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#b9d2c0}
+.subject .emoji{font-size:25px;display:block;margin-bottom:13px}
+.subject strong{display:block;font-size:14px}
+.subject small{color:var(--muted);font-size:11px}
+.subject-card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:0 4px 15px rgba(23,54,43,.025)}
+.subject-card .subject-head{display:flex;align-items:center;gap:11px;margin-bottom:12px}
+.subject-card .emoji{font-size:25px}
+.subject-card strong{font-size:14px;display:block}
+.topic-list{display:flex;flex-wrap:wrap;gap:7px}
+.topic-chip{border:1px solid #e3ebe2;background:#f5f8f2;color:#315d42;border-radius:20px;padding:6px 9px;font-size:11px;font-weight:650}
+.topic-chip:hover,.topic-chip.selected{background:#e5f1e7;border-color:#78ae88}
+.topic-detail{margin-top:17px;display:none}
+.topic-detail.show{display:block}
+.lower{display:grid;grid-template-columns:1.25fr .75fr;gap:14px;margin-top:17px}
+.task{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.task:last-child{border:0;padding-bottom:0}
+.task-icon{width:39px;height:39px;border-radius:12px;background:#f2f5ed;display:grid;place-items:center;font-size:18px}
+.task-copy{flex:1;min-width:0}.task-copy strong{display:block;font-size:13px}.task-copy small{color:var(--muted);font-size:11px}
+.pill{font-size:10px;background:#eef5ed;color:#397b57;padding:5px 8px;border-radius:30px;font-weight:800;white-space:nowrap}
+.progress-line{height:8px;background:#edf0eb;border-radius:20px;overflow:hidden;margin:13px 0 7px}
+.progress-line span{display:block;height:100%;width:35%;background:var(--fresh);border-radius:20px}
+.progress-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+.page{display:none}.page.active{display:block}
+.page-title{font-size:27px;letter-spacing:-.8px;margin:4px 0}.page-intro{color:var(--muted);margin:0 0 22px}
+.filter{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;color:var(--ink)}
+.lesson-box{max-width:720px}
+.lesson-box h3{margin:0 0 8px}
+.lesson-box p{color:#59675f}
+.answer{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin:9px 0}
+.answer:hover{border-color:var(--fresh)}
+.answer.chosen{border-color:var(--fresh);background:#f0f7f1}
+.feedback{margin-top:12px;padding:12px;border-radius:12px;background:#eef5ed;color:#285d3f;display:none}
+footer{color:#91a097;font-size:11px;text-align:center;margin-top:35px}
+@media(max-width:900px){.app{grid-template-columns:78px 1fr}.sidebar{padding:22px 10px}.brand{justify-content:center;padding:0}.brand-text,.nav-label,.nav button .nav-text,.side-note{display:none}.nav button{justify-content:center;padding:13px}.nav .ico{font-size:20px}.subjects{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.app{display:block}.sidebar{position:sticky;top:0;z-index:5;flex-direction:row;align-items:center;padding:9px 12px;gap:12px}.brand{padding:0}.logo{width:36px;height:36px}.brand-name{font-size:18px}.brand-sub{display:none}.nav{display:flex;gap:3px;margin-left:auto}.nav button{padding:9px}.nav button .nav-text{display:none}.nav .ico{font-size:17px}.main{padding:19px 15px 35px}.topbar{margin-bottom:18px}.hero-art{font-size:57px;margin:0}.hero{padding:22px 19px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:20px}.stat-top{font-size:10px}.lower{grid-template-columns:1fr}.subjects{gap:9px}.subject{min-height:125px;padding:13px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">M</div><div class="brand-text"><div class="brand-name">Mango.T</div><div class="brand-sub">Deine Lernplattform</div></div></div>
+    <div>
+      <div class="nav-label">MENÜ</div>
+      <nav class="nav" aria-label="Hauptnavigation">
+        <button class="active" data-page="home"><span class="ico">⌂</span><span class="nav-text">Dashboard</span></button>
+        <button data-page="subjects"><span class="ico">▦</span><span class="nav-text">Fächer</span></button>
+        <button data-page="tasks"><span class="ico">✓</span><span class="nav-text">Aufgaben</span></button>
+        <button data-page="quiz"><span class="ico">✦</span><span class="nav-text">Quiz</span></button>
+        <button data-page="progress"><span class="ico">↗</span><span class="nav-text">Fortschritt</span></button>
+        <button data-page="about"><span class="ico">♡</span><span class="nav-text">About Us</span></button>
+      </nav>
+    </div>
+    <div class="side-note"><strong>🌱 Schritt für Schritt</strong>Schon ein paar Minuten Lernen am Tag können einen Unterschied machen.</div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div class="crumb">Mango.T <span> / </span> <strong id="crumb">Dashboard</strong></div>
+      <div class="profile"><div class="avatar">S</div><div><strong>Schülerbereich</strong><small>Dein Lernplatz</small></div></div>
+    </div>
+
+    <section class="page active" id="home">
+      <div class="hero">
+        <div class="hero-copy"><div class="eyebrow">Willkommen bei Mango.T</div><h1>Heute lernst du<br>ein Stück weiter. 🥭</h1><p>Entdecke deine Fächer, übe in deinem Tempo und mach aus schwierigen Themen verständliches Wissen.</p><button class="btn btn-primary" data-go="subjects">Fächer entdecken&nbsp; →</button></div>
+        <div class="hero-art" aria-hidden="true">🥭</div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="stat-top"><span>Klassenstufe</span><span class="stat-icon">🎓</span></div><strong><select id="grade" class="filter" aria-label="Klassenstufe"><option>5. Klasse</option><option>6. Klasse</option><option selected>7. Klasse</option><option>8. Klasse</option><option>9. Klasse</option><option>10. Klasse</option></select></strong><small>Du kannst sie jederzeit ändern.</small></div>
+        <div class="stat"><div class="stat-top"><span>Gelöste Aufgaben</span><span class="stat-icon">✓</span></div><strong id="solved">0</strong><small>In dieser Demo-Sitzung</small></div>
+        <div class="stat"><div class="stat-top"><span>Lernpunkte</span><span class="stat-icon">⭐</span></div><strong id="points">0 XP</strong><small>Für richtige Antworten</small></div>
+      </div>
+      <div class="section-head"><div><h2>Deine Fächer</h2><p>Wähle aus, womit du starten möchtest.</p></div><button class="link" data-go="subjects">Alle Fächer →</button></div>
+      <div class="subjects">
+        <button class="subject" data-subject="Mathematik"><span class="emoji">📐</span><strong>Mathematik</strong><small>Rechnen & verstehen</small></button>
+        <button class="subject" data-subject="Englisch"><span class="emoji">🇬🇧</span><strong>Englisch</strong><small>Vokabeln & Grammatik</small></button>
+        <button class="subject" data-subject="Deutsch"><span class="emoji">📖</span><strong>Deutsch</strong><small>Sprache & Texte</small></button>
+        <button class="subject" data-subject="Erdkunde"><span class="emoji">🌍</span><strong>Erdkunde</strong><small>Länder & Welt</small></button>
+      </div>
+      <div class="lower">
+        <div class="panel"><div class="section-head" style="margin:0 0 5px"><div><h2>Weiterlernen</h2><p>Ein guter Start für heute.</p></div></div>
+          <div class="task"><div class="task-icon">➗</div><div class="task-copy"><strong>Mathematik: Brüche</strong><small>Grundlagen · ca. 5 Minuten</small></div><span class="pill">Startklar</span></div>
+          <div class="task"><div class="task-icon">🔤</div><div class="task-copy"><strong>Englisch: Everyday words</strong><small>Vokabeln · ca. 5 Minuten</small></div><span class="pill">Startklar</span></div>
+        </div>
+        <div class="panel"><h2>Dein Lernziel</h2><p style="color:var(--muted);font-size:12px">Probiere heute eine kleine Aufgabe aus.</p><div class="progress-line"><span id="goalbar"></span></div><div class="progress-meta"><span id="goaltext">0 von 3 Aufgaben</span><span>🎯</span></div></div>
+      </div>
+    </section>
+
+    <section class="page" id="subjects">
+      <h1 class="page-title">Fächer entdecken</h1><p class="page-intro">In jedem Fach findest du typische Schulthemen. Wähle ein Thema aus, um es dir genauer anzusehen.</p>
+      <div class="subjects">
+        <div class="subject-card"><div class="subject-head"><span class="emoji">📐</span><div><strong>Mathematik</strong><small>Rechnen & logisch denken</small></div></div><div class="topic-list"><button class="topic-chip" data-topic="Brüche">Brüche</button><button class="topic-chip" data-topic="Prozentrechnung">Prozentrechnung</button><button class="topic-chip" data-topic="Gleichungen">Gleichungen</button><button class="topic-chip" data-topic="Geometrie">Geometrie</button></div></div>
+        <div class="subject-card"><div class="subject-head"><span class="emoji">📖</span><div><strong>Deutsch</strong><small>Sprache & Texte</small></div></div><div class="topic-list"><button class="topic-chip" data-topic="Grammatik">Grammatik</button><button class="topic-chip" data-topic="Rechtschreibung">Rechtschreibung</button><button class="topic-chip" data-topic="Aufsätze">Aufsätze</button><button class="topic-chip" data-topic="Textverständnis">Textverständnis</button></div></div>
+        <div class="subject-card"><div class="subject-head"><span class="emoji">🇬🇧</span><div><strong>Englisch</strong><small>Vokabeln & Kommunikation</small></div></div><div class="topic-list"><button class="topic-chip" data-topic="Vokabeln">Vokabeln</button><button class="topic-chip" data-topic="Simple Present">Simple Present</button><button class="topic-chip" data-topic="Simple Past">Simple Past</button><button class="topic-chip" data-topic="Textverständnis Englisch">Textverständnis</button></div></div>
+        <div class="subject-card"><div class="subject-head"><span class="emoji">🌍</span><div><strong>Erdkunde</strong><small>Unsere Welt verstehen</small></div></div><div class="topic-list"><button class="topic-chip" data-topic="Kontinente">Kontinente</button><button class="topic-chip" data-topic="Klima">Klima</button><button class="topic-chip" data-topic="Bevölkerung">Bevölkerung</button><button class="topic-chip" data-topic="Karten lesen">Karten lesen</button></div></div>
+        <div class="subject-card"><div class="subject-head"><span class="emoji">🏛️</span><div><strong>Geschichte</strong><small>Vergangenheit entdecken</small></div></div><div class="topic-list"><button class="topic-chip" data-topic="Antike">Antike</button><button class="topic-chip" data-topic="Mittelalter">Mittelalter</button><button class="topic-chip" data-topic="Industrialisierung">Industrialisierung</button><button class="topic-chip" data-topic="Zeitgeschichte">Zeitgeschichte</button></div></div>
+        <div class="subject-card"><div class="subject-head"><span class="emoji">🧬</span><div><strong>Biologie</strong><small>Lebewesen & Natur</small></div></div><div class="topic-list"><button class="topic-chip" data-topic="Zellen">Zellen</button><button class="topic-chip" data-topic="Menschlicher Körper">Menschlicher Körper</button><button class="topic-chip" data-topic="Tiere">Tiere</button><button class="topic-chip" data-topic="Pflanzen">Pflanzen</button></div></div>
+        <div class="subject-card"><div class="subject-head"><span class="emoji">⚡</span><div><strong>Physik</strong><small>Naturgesetze entdecken</small></div></div><div class="topic-list"><button class="topic-chip" data-topic="Kräfte">Kräfte</button><button class="topic-chip" data-topic="Energie">Energie</button><button class="topic-chip" data-topic="Elektrizität">Elektrizität</button><button class="topic-chip" data-topic="Bewegung">Bewegung</button></div></div>
+        <div class="subject-card"><div class="subject-head"><span class="emoji">🧪</span><div><strong>Chemie</strong><small>Stoffe & Veränderungen</small></div></div><div class="topic-list"><button class="topic-chip" data-topic="Stoffe">Stoffe</button><button class="topic-chip" data-topic="Atome">Atome</button><button class="topic-chip" data-topic="Mischen und Trennen">Mischen & Trennen</button><button class="topic-chip" data-topic="Chemische Reaktionen">Chemische Reaktionen</button></div></div>
+      </div>
+      <div class="panel topic-detail" id="topicDetail" aria-live="polite"><span class="pill">Thema ausgewählt</span><h2 id="topicTitle" style="margin-top:12px"></h2><p id="topicDescription" style="color:var(--muted);margin-bottom:0">Hier erscheinen die passende Erklärung und Übungen.</p></div>
+    </section>
+
+    <section class="page" id="tasks">
+      <h1 class="page-title">Aufgaben</h1><p class="page-intro">Kurze Übungseinheiten zum Ausprobieren.</p>
+      <div class="panel lesson-box"><span class="pill">Mathematik · Beispielaufgabe</span><h3 style="margin-top:13px">Brüche addieren</h3><p>Du möchtest gleichnamige Brüche addieren. Was ergibt 2/7 + 3/7?</p>
+        <button class="answer" data-answer="wrong">5/14</button><button class="answer" data-answer="right">5/7</button><button class="answer" data-answer="wrong">6/7</button>
+        <div class="feedback" id="taskfeedback" role="status"></div>
+      </div>
+    </section>
+
+    <section class="page" id="quiz">
+      <h1 class="page-title">Wissens-Quiz</h1><p class="page-intro">Eine kleine Frage zum Start. Weitere Quizze folgen.</p>
+      <div class="panel lesson-box"><span class="pill">Erdkunde · Allgemeinwissen</span><h3 style="margin-top:13px">Welcher Kontinent ist flächenmäßig der größte?</h3>
+        <button class="answer" data-quiz="wrong">Afrika</button><button class="answer" data-quiz="right">Asien</button><button class="answer" data-quiz="wrong">Europa</button>
+        <div class="feedback" id="quizfeedback" role="status"></div>
+      </div>
+    </section>
+
+    <section class="page" id="progress">
+      <h1 class="page-title">Dein Fortschritt</h1><p class="page-intro">Hier siehst du deine Ergebnisse aus dieser Demo-Sitzung.</p>
+      <div class="stats"><div class="stat"><span class="stat-top">Gelöste Aufgaben</span><strong id="solved2">0</strong></div><div class="stat"><span class="stat-top">Lernpunkte</span><strong id="points2">0 XP</strong></div><div class="stat"><span class="stat-top">Tagesziel</span><strong id="goal2">0/3</strong></div></div>
+      <div class="panel" style="margin-top:15px"><h2>Dein Tagesziel</h2><div class="progress-line"><span id="goalbar2"></span></div><div class="progress-meta"><span id="goaltext2">0 von 3 Aufgaben</span><span>Weiter so!</span></div></div>
+      <p style="color:var(--muted);font-size:12px;margin-top:14px">Hinweis: Diese erste Version speichert Ergebnisse noch nicht dauerhaft. Das kommt später mit einem Nutzerkonto und einer Datenbank.</p>
+    </section>
+
+    <section class="page" id="about">
+      <div class="hero" style="margin-bottom:20px">
+        <div class="hero-copy"><div class="eyebrow">Die Geschichte hinter Mango.T</div><h1>Lernen sollte für alle da sein. 🥭</h1><p>Eine Lernplattform, die aus einer einfachen Idee entstanden ist: Niemand sollte sich mit schulischen Schwierigkeiten allein fühlen müssen.</p></div>
+        <div class="hero-art" aria-hidden="true">💚</div>
+      </div>
+      <div class="panel" style="margin-bottom:15px">
+        <span class="pill">Wer steckt dahinter?</span>
+        <h2 style="margin-top:13px">Eine Idee von einem 14-jährigen Schüler</h2>
+        <p style="color:#59675f">Mango.T wurde von einem einzigen 14-jährigen Schüler ins Leben gerufen und mit Unterstützung von künstlicher Intelligenz entwickelt. Hinter der Website steckt kein großes Unternehmen und kein ganzes Entwicklerteam – sondern ein Schüler mit einer Idee und dem Wunsch, etwas Sinnvolles auf die Beine zu stellen.</p>
+        <p style="color:#59675f">Die Idee entstand, weil Schule nicht für alle einfach ist. Manche brauchen bei einem Thema mehr Erklärungen, mehr Übung oder einfach eine andere Art, etwas erklärt zu bekommen. Genau dafür soll Mango.T da sein.</p>
+      </div>
+      <div class="subjects" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-bottom:15px">
+        <div class="subject-card"><div class="subject-head"><span class="emoji">🤝</span><div><strong>Niemand wird zurückgelassen</strong><small>Jeder lernt in seinem Tempo.</small></div></div><p style="color:#59675f;font-size:13px">Es ist völlig okay, etwas nicht sofort zu verstehen. Fehler gehören zum Lernen dazu und sind kein Grund, sich zu schämen.</p></div>
+        <div class="subject-card"><div class="subject-head"><span class="emoji">📚</span><div><strong>Verstehen statt Auswendiglernen</strong><small>Schritt für Schritt lernen.</small></div></div><p style="color:#59675f;font-size:13px">Mango.T soll Themen verständlich erklären und passende Übungen anbieten, damit Wissen wirklich hängen bleibt.</p></div>
+        <div class="subject-card"><div class="subject-head"><span class="emoji">🌱</span><div><strong>Fortschritt zählt</strong><small>Kleine Schritte sind wertvoll.</small></div></div><p style="color:#59675f;font-size:13px">Du musst nicht alles auf einmal schaffen. Jede Frage, jede Übung und jeder kleine Fortschritt zählt.</p></div>
+      </div>
+      <div class="panel" style="margin-bottom:15px">
+        <span class="pill">Unser wichtigstes Versprechen</span>
+        <h2 style="margin-top:13px">Mango.T soll für immer kostenlos bleiben.</h2>
+        <p style="color:#59675f">Keine Premium-Mitgliedschaft, keine kostenpflichtigen Lernpakete und keine versteckten Gebühren. Die Lerninhalte sollen allen Schülerinnen und Schülern offenstehen – unabhängig davon, wie viel Geld sie oder ihre Familien haben.</p>
+        <p style="color:#59675f"><strong>Warum?</strong> Weil ich finde, dass jeder eine gute Note und ein gutes Leben verdient hat. Gute Bildung sollte nicht davon abhängen, wie viel man bezahlen kann.</p>
+      </div>
+      <div class="panel" style="margin-bottom:15px">
+        <h2>Was Mango.T bieten möchte</h2>
+        <ul style="color:#59675f;padding-left:21px;line-height:1.9">
+          <li>Fächer und Themen für verschiedene Klassenstufen</li>
+          <li>Leicht verständliche Erklärungen</li>
+          <li>Übungen, Aufgaben und kleine Quizze</li>
+          <li>Eine freundliche Lernumgebung ohne Leistungsdruck</li>
+          <li>Hilfestellungen, mit denen man selbstständig weiterlernen kann</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h2>Eine Nachricht an dich ❤️</h2>
+        <p style="color:#59675f">Wenn dir Schule manchmal schwerfällt, bedeutet das nicht, dass du weniger kannst oder weniger wert bist. Jeder Mensch hat eigene Stärken und braucht unterschiedlich viel Zeit, um Dinge zu verstehen. Lass dich von einer schlechten Note nicht davon überzeugen, dass du nichts schaffen kannst.</p>
+        <p style="color:#59675f;margin-bottom:0"><strong>Du bist nicht allein. Mach weiter – Schritt für Schritt.</strong><br>Dein Mango.T-Projekt</p>
+      </div>
+    </section>
+    <footer>Mango.T · Lernen. Verstehen. Weiterkommen. · Erste Konzeptversion</footer>
+  </main>
+</div>
+<script>
+let solved=0,points=0,answered={};
+const pages=['home','subjects','tasks','quiz','progress','about'];
+const labels={home:'Dashboard',subjects:'Fächer',tasks:'Aufgaben',quiz:'Quiz',progress:'Fortschritt',about:'About Us'};
+function showPage(id){
+  pages.forEach(p=>document.getElementById(p).classList.toggle('active',p===id));
+  document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+  document.getElementById('crumb').textContent=labels[id]||'Dashboard';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
+function updateStats(){
+  ['solved','solved2'].forEach(id=>document.getElementById(id).textContent=solved);
+  ['points','points2'].forEach(id=>document.getElementById(id).textContent=points+' XP');
+  ['goal2'].forEach(id=>document.getElementById(id).textContent=Math.min(solved,3)+'/3');
+  ['goaltext','goaltext2'].forEach(id=>document.getElementById(id).textContent=Math.min(solved,3)+' von 3 Aufgaben');
+  ['goalbar','goalbar2'].forEach(id=>document.getElementById(id).style.width=Math.min(solved/3*100,100)+'%');
+}
+function record(key,correct,feedbackId){
+  if(answered[key])return;
+  answered[key]=true;solved++;if(correct)points+=10;
+  const box=document.getElementById(feedbackId);
+  box.style.display='block';
+  box.textContent=correct?'Richtig! Gut gemacht. Du erhältst 10 Lernpunkte.':'Noch nicht ganz. Schau dir die Erklärung an und probiere es beim nächsten Mal erneut.';
+  if(key==='task')box.textContent=correct?'Richtig! Bei gleichnamigen Brüchen addierst du die Zähler: 2 + 3 = 5. Der Nenner bleibt 7. +10 XP.':'Tipp: Bei gleichnamigen Brüchen addierst du die Zähler. Der Nenner bleibt gleich.';
+  if(key==='quiz')box.textContent=correct?'Richtig! Asien ist der flächenmäßig größte Kontinent. +10 XP.':'Nicht ganz: Asien ist der flächenmäßig größte Kontinent.';
+  updateStats();
+}
+document.querySelectorAll('[data-answer]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-answer]').forEach(x=>x.classList.remove('chosen'));b.classList.add('chosen');
+  record('task',b.dataset.answer==='right','taskfeedback');
+}));
+document.querySelectorAll('[data-quiz]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-quiz]').forEach(x=>x.classList.remove('chosen'));b.classList.add('chosen');
+  record('quiz',b.dataset.quiz==='right','quizfeedback');
+}));
+const topicDescriptions={
+  'Brüche':'Brüche zeigen Teile eines Ganzen. Du lernst Zähler und Nenner kennen und wie man Brüche vergleicht und rechnet.',
+  'Prozentrechnung':'Prozent bedeutet „von hundert“. Hier geht es darum, Prozentsätze, Grundwerte und Prozentwerte zu verstehen.',
+  'Gleichungen':'Bei Gleichungen suchst du eine Zahl, mit der beide Seiten denselben Wert ergeben.',
+  'Geometrie':'In der Geometrie beschäftigst du dich mit Formen, Winkeln, Flächen und Körpern.',
+  'Grammatik':'Grammatik erklärt, wie Wörter und Sätze aufgebaut sind und zusammenpassen.',
+  'Rechtschreibung':'Du übst Regeln für Groß- und Kleinschreibung, Zeichensetzung und schwierige Wörter.',
+  'Aufsätze':'Du lernst, Gedanken zu ordnen und verständliche Texte mit Einleitung, Hauptteil und Schluss zu schreiben.',
+  'Textverständnis':'Du übst, wichtige Informationen, Aussagen und Zusammenhänge in Texten zu erkennen.',
+  'Vokabeln':'Du baust deinen Wortschatz auf und lernst, neue englische Wörter in Sätzen zu verwenden.',
+  'Simple Present':'Mit dem Simple Present beschreibst du Gewohnheiten, Fakten und Dinge, die regelmäßig passieren.',
+  'Simple Past':'Mit dem Simple Past erzählst du von Ereignissen, die in der Vergangenheit abgeschlossen sind.',
+  'Textverständnis Englisch':'Du lernst, Informationen und Aussagen aus englischen Texten herauszufinden.',
+  'Kontinente':'Du lernst die Kontinente kennen und vergleichst ihre Lage, Größe und Besonderheiten.',
+  'Klima':'Hier geht es um Klimazonen, Temperatur, Niederschlag und die Unterschiede auf der Erde.',
+  'Bevölkerung':'Du beschäftigst dich damit, wo Menschen leben und wie sich Städte und Bevölkerungen entwickeln.',
+  'Karten lesen':'Du übst den Umgang mit Maßstab, Legende, Himmelsrichtungen und Orientierung.',
+  'Antike':'Du entdeckst frühe Hochkulturen sowie das Leben im alten Griechenland und Rom.',
+  'Mittelalter':'Du lernst, wie Menschen lebten und wie Gesellschaft und Herrschaft im Mittelalter organisiert waren.',
+  'Industrialisierung':'Du erfährst, wie Maschinen, Fabriken und neue Verkehrsmittel das Leben veränderten.',
+  'Zeitgeschichte':'Du beschäftigst dich mit wichtigen Entwicklungen der jüngeren Vergangenheit.',
+  'Zellen':'Zellen sind die kleinsten lebenden Baueinheiten vieler Lebewesen. Du lernst ihre Bestandteile kennen.',
+  'Menschlicher Körper':'Du erkundest Organe und Organsysteme und lernst, wie sie zusammenarbeiten.',
+  'Tiere':'Du vergleichst Tiergruppen, ihre Lebensräume und ihre Anpassungen.',
+  'Pflanzen':'Du lernst den Aufbau von Pflanzen und wie sie wachsen und leben.',
+  'Kräfte':'Du untersuchst, wie Kräfte Bewegungen verändern oder Gegenstände verformen können.',
+  'Energie':'Du lernst verschiedene Energieformen und Energieumwandlungen kennen.',
+  'Elektrizität':'Du beschäftigst dich mit Stromkreisen, Spannung und elektrischer Energie.',
+  'Bewegung':'Du untersuchst Strecken, Zeit und Geschwindigkeit und beschreibst Bewegungen.',
+  'Stoffe':'Du vergleichst Eigenschaften von Stoffen, zum Beispiel Dichte, Löslichkeit und Aggregatzustände.',
+  'Atome':'Du lernst das einfache Modell des Atoms und den Aufbau von Materie kennen.',
+  'Mischen und Trennen':'Du entdeckst, wie man Stoffgemische mit unterschiedlichen Verfahren trennen kann.',
+  'Chemische Reaktionen':'Du lernst, woran man chemische Reaktionen erkennt und was dabei mit Stoffen passiert.'
+};
+document.querySelectorAll('[data-topic]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-topic]').forEach(x=>x.classList.remove('selected'));
+  b.classList.add('selected');
+  document.getElementById('topicTitle').textContent=b.dataset.topic;
+  document.getElementById('topicDescription').textContent=topicDescriptions[b.dataset.topic]||'Zu diesem Thema werden passende Erklärungen und Übungen ergänzt.';
+  document.getElementById('topicDetail').classList.add('show');
+  document.getElementById('topicDetail').scrollIntoView({behavior:'smooth',block:'nearest'});
+}));
+document.querySelectorAll('[data-subject]').forEach(b=>b.addEventListener('click',()=>showPage('subjects')));
+
+
+</script>
+</body>
+</html>
